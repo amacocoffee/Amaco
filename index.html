@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Amaco Café</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+
+background:#ececec;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+min-height:100vh;
+
+padding:20px;
+
+}
+
+.tarjeta{
+
+width:420px;
+
+border-radius:20px;
+
+overflow:hidden;
+
+background:white;
+
+box-shadow:0 20px 40px rgba(0,0,0,.20);
+
+}
+
+.fondo{
+    position: relative;
+    background: url("fondo.jpg") center center/cover no-repeat;
+    padding: 30px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.fondo::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.5); /* 50% de opacidad */
+}
+
+.fondo > *{
+    position: relative;
+    z-index: 1;
+}
+.logo{
+
+width:280px;
+
+max-width:100%;
+
+margin:auto;
+
+}
+
+.logo img{
+
+width:100%;
+
+height:auto;
+
+display:block;
+
+}
+
+.contacto{
+
+display:inline-block;
+
+margin-top:20px;
+
+padding:14px 35px;
+
+background:#7b4b2a;
+
+color:white;
+
+text-decoration:none;
+
+font-weight:600;
+
+border-radius:8px;
+
+transition:.3s;
+
+}
+
+.contacto:hover{
+
+background:#9b5d37;
+
+}
+
+.botones{
+
+padding:25px;
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:18px;
+
+background:#fff;
+
+}
+
+.boton{
+
+background:white;
+
+border-radius:14px;
+
+text-decoration:none;
+
+color:#111;
+
+height:95px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+font-weight:600;
+
+box-shadow:0 8px 18px rgba(0,0,0,.12);
+
+transition:.3s;
+
+}
+
+.boton:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 12px 24px rgba(0,0,0,.20);
+
+}
+
+.boton i{
+
+font-size:32px;
+
+margin-bottom:8px;
+
+}
+
+.phone{color:#000;}
+.whatsapp{color:#25D366;}
+.instagram{color:#E4405F;}
+.facebook{color:#1877F2;}
+.web{color:#444;}
+.gmail{color:#EA4335;}
+
+@media(max-width:500px){
+
+    .tarjeta{
+        width:100%;
+    }
+
+}
+
+.descripcion{
+
+    background:#fff;
+    padding:45px 35px;
+    border-top:1px solid #ececec;
+
+}
+
+.descripcion h2{
+
+    text-align:center;
+    font-size:27px;
+    color:#7B4B2A;
+    font-weight:700;
+    margin-bottom:30px;
+
+}
+
+.descripcion h2::after{
+
+    content:"";
+    display:block;
+    width:90px;
+    height:4px;
+    background:#7B4B2A;
+    margin:12px auto 0;
+    border-radius:50px;
+
+}
+
+.descripcion p{
+
+    color:#555;
+    font-size:16px;
+    text-align:center;
+    line-height:2.2;
+    margin-bottom:28px;
+
+}
+
+.descripcion strong{
+
+    color:#7B4B2A;
+    font-weight:700;
+
+}
+.frase-final{
+
+    background:linear-gradient(135deg,#6B3F22,#8B5A2B);
+    color:#fff;
+
+    width:100%;
+    margin:0;
+    padding:1px 20px;
+
+    text-align:center;
+
+}
+
+.frase-final h3{
+
+    font-size:26px;
+    margin-bottom:4px;
+    font-weight:700;
+
+}
+
+.frase-final p{
+
+    font-size:16px;
+    letter-spacing:1px;
+
+}
+.premium{
+
+    background:#fff;
+    padding:40px 35px;
+    text-align:center;
+
+}
+
+.premium h2{
+
+    color:#7B4B2A;
+    font-size:28px;
+    margin-bottom:25px;
+    font-weight:700;
+
+}
+
+.premium h2::after{
+
+    content:"";
+    display:block;
+    width:80px;
+    height:4px;
+    background:#7B4B2A;
+    margin:12px auto 0;
+    border-radius:50px;
+
+}
+
+.premium p{
+
+    color:#555;
+    font-size:16px;
+    line-height:2;
+    margin-bottom:25px;
+
+}
+
+.premium strong{
+
+    color:#7B4B2A;
+
+}
+
+.productos{
+
+    background:#fff;
+    padding:20px 30px 40px;
+
+}
+
+.producto{
+
+    text-align:center;
+    margin-bottom:45px;
+
+}
+
+.producto:last-child{
+
+    margin-bottom:0;
+
+}
+
+.producto h3{
+
+    color:#7B4B2A;
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:18px;
+
+}
+
+.producto img{
+
+    width:350px;
+    max-width:100%;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    transition:.3s;
+
+}
+
+.producto img:hover{
+
+    transform:scale(1.03);
+
+}
+
+.empaque{
+
+    background:#fff;
+    padding:40px 35px;
+    text-align:center;
+
+}
+
+.empaque h2{
+
+    color:#7B4B2A;
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:25px;
+
+}
+
+.empaque h2::after{
+
+    content:"";
+    display:block;
+    width:80px;
+    height:4px;
+    background:#7B4B2A;
+    margin:12px auto 0;
+    border-radius:50px;
+
+}
+
+.empaque p{
+
+    color:#555;
+    font-size:16px;
+    line-height:2;
+    margin-bottom:22px;
+
+}
+
+.empaque strong{
+
+    color:#7B4B2A;
+    font-weight:700;
+
+}
+
+.eco-img{
+
+    background:#fff;
+    text-align:center;
+    padding:15px 0 35px;
+
+}
+
+.eco-img img{
+
+    width:330px;
+    max-width:100%;
+    height:auto;
+
+}
+
+.preparacion{
+
+    background:#fff;
+    padding:40px 30px;
+
+}
+
+.preparacion h2{
+
+    text-align:center;
+    color:#7B4B2A;
+    font-size:28px;
+    margin-bottom:35px;
+
+}
+
+.bloque{
+
+    border:2px solid #d8d8d8;
+    border-radius:15px;
+    padding:25px;
+    margin-bottom:25px;
+    background:#fafafa;
+
+}
+
+.bloque h3{
+
+    color:#7B4B2A;
+    text-align:center;
+    font-size:22px;
+    margin-bottom:15px;
+
+}
+
+.bloque p{
+
+    color:#555;
+    text-align:center;
+    line-height:1.9;
+    font-size:16px;
+
+}
+
+.bloque ul{
+
+    list-style:none;
+    padding:0;
+    margin:0;
+
+}
+
+.bloque li{
+
+    text-align:center;
+    color:#555;
+    padding:6px 0;
+    font-size:16px;
+
+}
+
+.portafolio{
+
+    background:#fff;
+    padding:45px 30px 55px;
+    text-align:center;
+
+}
+
+.portafolio h2{
+
+    color:#7B4B2A;
+    font-size:28px;
+    margin-bottom:20px;
+    font-weight:700;
+
+}
+
+.portafolio h2::after{
+
+    content:"";
+    display:block;
+    width:90px;
+    height:4px;
+    background:#7B4B2A;
+    margin:12px auto 0;
+    border-radius:50px;
+
+}
+
+.portafolio p{
+
+    color:#555;
+    font-size:16px;
+    line-height:1.9;
+    margin:25px auto 35px;
+    max-width:500px;
+
+}
+
+.btn-portafolio{
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+
+    width:100%;
+    max-width:320px;
+
+    padding:18px 28px;
+
+    background:linear-gradient(135deg,#6B3F22,#8B5A2B);
+
+    color:#fff;
+    text-decoration:none;
+    font-size:17px;
+    font-weight:600;
+
+    border-radius:14px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.18);
+
+    transition:.3s;
+
+}
+
+.btn-portafolio:hover{
+
+    transform:translateY(-4px);
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+
+}
+
+.btn-portafolio i{
+
+    font-size:22px;
+
+}
+
+.mision-vision{
+
+    background:#fff;
+    padding:50px 25px;
+    width:100%;
+    overflow:hidden;
+
+}
+
+
+.mision-vision h2{
+
+    text-align:center;
+    color:#7B4B2A;
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:40px;
+
+}
+
+
+.mision-vision h2::after{
+
+    content:"";
+    display:block;
+    width:90px;
+    height:4px;
+    background:#7B4B2A;
+    margin:15px auto 0;
+    border-radius:50px;
+
+}
+
+
+.tabla-mv{
+
+    width:100%;
+
+    max-width:420px;
+
+    margin:0 auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:25px;
+
+}
+
+.tarjeta-mv{
+
+    width:100%;
+
+    background:#fafafa;
+
+    border:2px solid #e1e1e1;
+
+    border-radius:20px;
+
+    padding:35px 30px;
+
+    min-height:350px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:flex-start;
+
+    text-align:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+
+}
+
+.tarjeta-mv i{
+
+    font-size:45px;
+
+    color:#7B4B2A;
+
+    margin-bottom:20px;
+
+}
+
+
+.tarjeta-mv h3{
+
+    color:#7B4B2A;
+
+    font-size:25px;
+
+    margin-bottom:20px;
+
+}
+
+
+.tarjeta-mv p{
+
+    width:100%;
+
+    color:#555;
+
+    font-size:16px;
+
+    line-height:1.8;
+
+    text-align:center;
+
+}
+
+
+@media(max-width:700px){
+
+    .tabla-mv{
+
+        max-width:100%;
+
+    }
+
+}
+
+    .tarjeta-mv{
+
+        min-height:auto;
+
+    }
+.ventajas{
+
+    background:#fff;
+    padding:50px 30px;
+
+}
+
+.ventajas h2{
+
+    text-align:center;
+    color:#7B4B2A;
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:35px;
+
+}
+
+.ventajas h2::after{
+
+    content:"";
+    display:block;
+    width:90px;
+    height:4px;
+    background:#7B4B2A;
+    margin:12px auto 0;
+    border-radius:50px;
+
+}
+
+.cards-ventajas{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:22px;
+
+    max-width:420px;
+
+    margin:0 auto;
+
+}
+
+.card-v{
+
+    background:#fafafa;
+
+    border:2px solid #ececec;
+
+    border-radius:18px;
+
+    padding:35px 30px;
+
+    text-align:center;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.10);
+
+    transition:.3s;
+
+}
+
+.card-v:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 12px 25px rgba(0,0,0,.18);
+
+}
+
+.card-v i{
+
+    font-size:42px;
+
+    color:#7B4B2A;
+
+    margin-bottom:20px;
+
+}
+
+.card-v h3{
+
+    color:#7B4B2A;
+
+    font-size:24px;
+
+    margin-bottom:18px;
+
+    line-height:1.3;
+
+}
+
+.card-v p{
+
+    color:#555;
+
+    font-size:16px;
+
+    line-height:1.9;
+
+    text-align:center;
+
+}
+
+.envios ul{
+
+    list-style:none;
+
+    padding:0;
+
+    margin:30px auto 0;
+
+    max-width:320px;
+
+}
+
+.envios li{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+    margin-bottom:16px;
+
+    color:#555;
+
+    font-size:16px;
+
+    line-height:1.6;
+
+    text-align:left;
+
+}
+
+.envios li i{
+
+    color:#7B4B2A;
+
+    font-size:18px;
+
+    margin-top:3px;
+
+    flex-shrink:0;
+
+}
+
+.envios{
+
+    background:#fff;
+    padding:45px 35px;
+
+}
+
+.envios h2{
+
+    text-align:center;
+    font-size:28px;
+    color:#7B4B2A;
+    font-weight:700;
+    margin-bottom:30px;
+
+}
+
+.envios h2::after{
+
+    content:"";
+
+    display:block;
+
+    width:90px;
+
+    height:4px;
+
+    background:#7B4B2A;
+
+    margin:12px auto 0;
+
+    border-radius:50px;
+
+}
+
+.envios h3{
+
+    text-align:center;
+
+    color:#555;
+
+    font-size:21px;
+
+    font-weight:500;
+
+    margin-bottom:28px;
+
+}
+
+.envios h3 i{
+
+    color:#7B4B2A;
+
+    font-size:20px;
+
+    margin-right:10px;
+
+}
+
+.envios p{
+
+    color:#555;
+
+    font-size:16px;
+
+    text-align:center;
+
+    line-height:2.1;
+
+    margin-bottom:24px;
+
+}
+
+.envios strong{
+
+    color:#7B4B2A;
+
+}
+
+.opiniones{
+
+    background:#fff;
+    padding:50px 35px;
+
+}
+
+.opiniones h2{
+
+    text-align:center;
+    color:#7B4B2A;
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:35px;
+
+}
+
+.opiniones h2::after{
+
+    content:"";
+    display:block;
+    width:90px;
+    height:4px;
+    background:#7B4B2A;
+    margin:12px auto 0;
+    border-radius:50px;
+
+}
+
+.cliente{
+
+    text-align:center;
+    padding:15px 0;
+
+}
+
+.estrellas{
+
+    color:#D4A017;
+    font-size:24px;
+    letter-spacing:3px;
+    margin-bottom:18px;
+
+}
+
+.cliente p{
+
+    color:#555;
+    font-size:16px;
+    line-height:2;
+    font-style:italic;
+    margin-bottom:18px;
+
+}
+
+.cliente span{
+
+    color:#7B4B2A;
+    font-weight:600;
+    font-size:15px;
+
+}
+
+.linea-opinion{
+
+    width:70%;
+    height:1px;
+    background:#ddd;
+    margin:35px auto;
+
+}
+
+.cta-final{
+
+    background:#fff;
+    padding:50px 35px;
+    text-align:center;
+
+}
+
+.cta-final h2{
+
+    color:#7B4B2A;
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:30px;
+
+}
+
+.cta-final h2::after{
+
+    content:"";
+    display:block;
+    width:90px;
+    height:4px;
+    background:#7B4B2A;
+    margin:12px auto 0;
+    border-radius:50px;
+
+}
+
+.cta-final p{
+
+    color:#555;
+    font-size:16px;
+    line-height:2;
+    margin-bottom:22px;
+
+}
+
+.cta-final strong{
+
+    color:#7B4B2A;
+
+}
+
+.btn-comprar{
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    margin-top:15px;
+
+    background:#25D366;
+    color:#fff;
+
+    text-decoration:none;
+
+    padding:16px 38px;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.btn-comprar:hover{
+
+    background:#1EBE5B;
+
+    transform:translateY(-3px);
+
+}
+
+.btn-comprar i{
+
+    font-size:22px;
+
+}
+
+
+@media(max-width:600px){
+
+    .cards-ventajas{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="tarjeta">
+
+<div class="fondo">
+
+<div class="logo">
+
+<img src="logo.png" alt="Amaco Café">
+
+</div>
+
+<a href="#" class="contacto">
+
+Agregar a Contactos
+
+</a>
+
+</div>
+
+<div class="botones">
+
+<a class="boton" href="tel:+573185158533">
+
+<i class="fa-solid fa-phone phone"></i>
+
+Llamar
+
+</a>
+
+<a class="boton" href="https://wa.me/573185158533">
+
+<i class="fa-brands fa-whatsapp whatsapp"></i>
+
+WhatsApp
+
+</a>
+
+<a class="boton" href="https://www.instagram.com/amacocafe/">
+
+<i class="fa-brands fa-instagram instagram"></i>
+
+Instagram
+
+</a>
+
+<a class="boton" href="https://www.facebook.com/profile.php?id=61592480157019">
+
+<i class="fa-brands fa-facebook facebook"></i>
+
+Facebook
+
+</a>
+
+<a class="boton" href="#">
+
+<i class="fa-solid fa-globe web"></i>
+
+Página Web
+
+</a>
+
+<a class="boton" href="mailto:macoproductos02@gmail.com">
+
+<i class="fa-solid fa-envelope gmail"></i>
+
+Correo
+
+</a>
+
+</div>
+
+<div class="descripcion">
+
+<h2>☕ Sobre Amaco Café ☕</h2>
+
+<p>
+En las montañas de Colombia, donde la neblina abraza los cafetales y la tierra fértil da vida a cada cultivo, nace <strong>Amaco Café</strong>. Nuestro café es el resultado de generaciones de tradición, dedicación y respeto profundo por la naturaleza. Cada grano es cuidadosamente seleccionado por manos campesinas que entienden que la calidad comienza desde el origen.
+</p>
+
+<p>
+Cultivado a gran altura y bajo prácticas responsables, nuestro café conserva la riqueza de su entorno, permitiendo que cada taza exprese notas únicas, aroma intenso y un sabor auténtico. Creemos que el café no solo es una bebida, sino una experiencia que conecta a las personas con la tierra, con quienes la trabajan y con los momentos que compartimos alrededor de una taza.
+</p>
+
+<p>
+En <strong>Amaco Café</strong> promovemos la salud ambiental y humana, apostando por procesos sostenibles que cuidan los recursos naturales y apoyan a las comunidades locales. Cada sorbo es una invitación a disfrutar de un producto consciente, lleno de historia, pasión y compromiso.
+</p>
+
+</div>
+
+<div class="frase-final">
+    <h3>Amaco Café</h3>
+    <p>Salud Ambiental y Humana</p>
+</div>
+
+<div class="premium">
+
+    <h2> Café 100% Premium</h2>
+
+    <p>
+        <strong>Amaco Café</strong> representa la excelencia del café colombiano. Elaborado con granos <strong>100% Premium</strong> y de <strong>calidad tipo exportación</strong>, cada cosecha es cuidadosamente seleccionada para garantizar un producto de aroma excepcional, sabor auténtico y una experiencia inigualable.
+    </p>
+
+    <p>
+        Nuestro compromiso con la calidad, la sostenibilidad y el trabajo de nuestros caficultores nos permite ofrecer un café que cumple con los más altos estándares internacionales, llevando el verdadero sabor de Colombia a cada taza.
+    </p>
+
+</div>
+
+<div class="productos">
+
+    <div class="producto">
+
+        <h3>Café Tostado en Grano / Molido 250 g</h3>
+
+        <img src="producto250.jpg" alt="Café 250g">
+
+    </div>
+
+    <div class="producto">
+
+        <h3>Café Tostado en Grano / Molido 454 g</h3>
+
+        <img src="producto454.jpg" alt="Café 454g">
+
+    </div>
+
+<div class="empaque">
+
+    <h2>♻️ Empaque Biodegradable</h2>
+
+    <p>
+        Comprometidos con la calidad y el medio ambiente. En <strong>Amaco Café</strong> utilizamos empaques biodegradables que contribuyen al cuidado del planeta, mientras protegen la calidad de nuestro producto.
+    </p>
+
+    <p>
+        Nuestras bolsas cuentan con una <strong>válvula desgasificadora unidireccional</strong>, una tecnología que libera los gases naturales del café recién tostado sin permitir el ingreso de aire. De esta manera, conservamos el aroma, la frescura y el sabor característicos de nuestro café.
+    </p>
+
+</div>
+
+<div class="eco-img">
+
+    <img src="biodegradable.png" alt="Bolsa Biodegradable">
+
+</div>
+
+<div class="preparacion">
+
+    <h2>☕ Conservación y Preparación</h2>
+
+    <div class="bloque">
+
+        <h3>Instrucciones de Conservación</h3>
+
+        <p>
+            Conserve el café en un lugar fresco, seco y protegido de la luz solar directa. Mantenga el empaque bien cerrado después de cada uso para preservar el aroma, la frescura y las propiedades del café. Evite la humedad, las altas temperaturas y la exposición al aire.
+        </p>
+
+    </div>
+
+    <div class="bloque">
+
+        <h3>Instrucciones de Uso</h3>
+
+        <p>
+            Una vez abierto el empaque, se recomienda consumir el café en el menor tiempo posible para disfrutar de todo su aroma y sabor. Utilice agua potable y de buena calidad para obtener una mejor experiencia en cada preparación.
+        </p>
+
+    </div>
+
+    <div class="bloque">
+
+        <h3>☕ French Press</h3>
+
+        <ul>
+            <li>7 g de café</li>
+            <li>100 ml de agua</li>
+            <li>Tiempo: 4 minutos</li>
+            <li>Por taza</li>
+        </ul>
+
+    </div>
+
+    <div class="bloque">
+
+        <h3>☕ Chemex</h3>
+
+        <ul>
+            <li>8 g de café</li>
+            <li>100 ml de agua</li>
+            <li>Tiempo: 5 a 6 minutos</li>
+            <li>Por taza</li>
+        </ul>
+
+    </div>
+
+    <div class="bloque">
+
+        <h3>☕ Café de Goteo</h3>
+
+        <ul>
+            <li>7 g de café</li>
+            <li>100 ml de agua</li>
+            <li>Tiempo: 3 minutos</li>
+            <li>Por taza</li>
+        </ul>
+
+    </div>
+
+</div>
+
+<div class="portafolio">
+
+    <h2>📖 Portafolio de Productos</h2>
+
+    <p>
+        Descubre toda nuestra línea de productos, presentaciones y características. Haz clic en el botón para descargar nuestro portafolio completo en formato PDF.
+    </p>
+
+    <a href="Portafolio-Amaco-Cafe.pdf" download class="btn-portafolio">
+        <i class="fa-solid fa-file-pdf"></i>
+        Descargar Nuestro Portafolio
+    </a>
+
+</div>
+
+<div class="ventajas">
+
+    <h2>⭐ ¿Por qué elegir Amaco Café?</h2>
+
+    <div class="cards-ventajas">
+
+        <div class="card-v">
+
+            <i class="fa-solid fa-seedling"></i>
+
+            <h3>Origen Colombiano</h3>
+
+            <p>
+                Nuestro café es cultivado en las montañas de Colombia por caficultores comprometidos con la tradición y la excelencia.
+            </p>
+
+        </div>
+
+        <div class="card-v">
+
+            <i class="fa-solid fa-award"></i>
+
+            <h3>Calidad Premium</h3>
+
+            <p>
+                Seleccionamos cuidadosamente cada grano para ofrecer un café de calidad tipo exportación, con aroma intenso y sabor excepcional.
+            </p>
+
+        </div>
+
+        <div class="card-v">
+
+            <i class="fa-solid fa-leaf"></i>
+
+            <h3>Producción Sostenible</h3>
+
+            <p>
+                Trabajamos bajo prácticas responsables que protegen el medio ambiente y contribuyen al bienestar de las comunidades cafeteras.
+            </p>
+
+        </div>
+
+        <div class="card-v">
+
+            <i class="fa-solid fa-box-open"></i>
+
+            <h3>Empaque Biodegradable</h3>
+
+            <p>
+                Utilizamos bolsas biodegradables con válvula desgasificadora para conservar la frescura, el aroma y la calidad de nuestro café.
+            </p>
+
+        </div>
+
+</div>
+
+<div class="envios">
+
+    <h2>🚚 Envíos a Todo Colombia</h2>
+
+    <div class="envios-contenido">
+
+        <h3>Recibe Amaco Café donde estés</h3>
+        <p>
+            En <strong>Amaco Café</strong> realizamos envíos a todo el territorio colombiano, llevando hasta tu hogar un café premium cuidadosamente empacado para conservar su frescura, aroma y calidad.
+        </p>
+
+        <p>
+            Trabajamos con transportadoras confiables para garantizar que cada pedido llegue en excelentes condiciones y en el menor tiempo posible.
+        </p>
+
+        <ul>
+
+            <li><i class="fa-solid fa-circle-check"></i> Cobertura nacional.</li>
+
+            <li><i class="fa-solid fa-circle-check"></i> Empaque seguro y protegido.</li>
+
+            <li><i class="fa-solid fa-circle-check"></i> Conservación del aroma y la frescura.</li>
+
+            <li><i class="fa-solid fa-circle-check"></i> Despachos rápidos y confiables.</li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+<div class="opiniones">
+
+    <h2>⭐ Lo que dicen nuestros clientes</h2>
+
+    <div class="cliente">
+
+        <div class="estrellas">
+            ★★★★★
+        </div>
+
+        <p>
+            "Un café con un aroma espectacular y un sabor que realmente representa la calidad del café colombiano. Sin duda volveré a comprar."
+        </p>
+
+        <span>— Cliente de Medellín</span>
+
+    </div>
+
+    <div class="linea-opinion"></div>
+
+    <div class="cliente">
+
+        <div class="estrellas">
+            ★★★★★
+        </div>
+
+        <p>
+            "Excelente presentación, entrega rápida y un producto de gran calidad. Se ha convertido en mi café favorito."
+        </p>
+
+        <span>— Cliente de Bogotá</span>
+
+    </div>
+
+    <div class="linea-opinion"></div>
+
+    <div class="cliente">
+
+        <div class="estrellas">
+            ★★★★★
+        </div>
+
+        <p>
+            "Desde la primera taza se nota el cuidado en cada detalle. Muy recomendado para quienes disfrutan un café premium."
+        </p>
+
+        <span>— Cliente de Bucaramanga</span>
+
+    </div>
+
+</div>
+
+<div class="mision-vision">
+
+<h2>🌱 Nuestra Identidad</h2>
+
+<div class="tabla-mv">
+
+
+<div class="tarjeta-mv">
+
+<i class="fa-solid fa-seedling"></i>
+
+<h3>Misión</h3>
+
+<p>
+En <strong>Amaco Café</strong> tenemos como misión ofrecer un café colombiano de alta calidad, seleccionado cuidadosamente desde su origen y producido bajo prácticas responsables que respetan el medio ambiente y fortalecen a las comunidades cafeteras.
+
+Buscamos brindar una experiencia única en cada taza, combinando tradición, innovación y sostenibilidad para entregar un producto auténtico que conecte a las personas con la esencia de nuestras montañas colombianas.
+</p>
+
+</div>
+
+
+<div class="tarjeta-mv">
+
+<i class="fa-solid fa-earth-americas"></i>
+
+<h3>Visión</h3>
+
+<p>
+Para el año 2030, <strong>Amaco Café</strong> busca consolidarse como una marca reconocida de café colombiano premium a nivel nacional e internacional.
+
+Seremos referentes por nuestra calidad excepcional, procesos sostenibles y compromiso con la salud ambiental y humana, llevando la historia de nuestros caficultores y el verdadero sabor de Colombia a nuevos mercados.
+</p>
+
+</div>
+
+<div class="cta-final">
+
+    <h2>☕ Vive la experiencia Amaco Café</h2>
+
+    <p>
+        Cada taza de <strong>Amaco Café</strong> refleja la tradición, la pasión y el compromiso de nuestros caficultores por ofrecer un café colombiano de calidad premium, cuidadosamente seleccionado desde su origen.
+    </p>
+
+    <p>
+        Disfruta de un aroma excepcional, un sabor auténtico y una experiencia única en cada preparación. Estamos listos para llevar el verdadero café colombiano hasta la puerta de tu hogar.
+    </p>
+
+    <a href="https://wa.me/573185158533?text=Hola,%20quiero%20comprar%20Amaco%20Café." class="btn-comprar">
+        <i class="fa-brands fa-whatsapp"></i>
+        Comprar Ahora
+    </a>
+
+</div>
+</div>
+
+</body>
+</html>
